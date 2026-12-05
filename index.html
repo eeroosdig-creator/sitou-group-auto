@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITOU GROUP AUTOMOBILE | Votre mobilité notre priorité</title>
+  <meta name="description" content="SITOU GROUP AUTOMOBILE - Votre mobilité notre priorité. Location courte/longue durée et vente de véhicules neufs et d'occasion certifiés à Lomé (Togo), Cotonou (Bénin) et dans la sous-région." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Exo 2 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,800;1,800;1,900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase JS Client v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            logo: ['"Exo 2"', 'sans-serif'],
+          },
+          colors: {
+            royal: '#0052FF',
+            brand: {
+              50: '#eef4ff',
+              100: '#d9e6ff',
+              500: '#0052FF',
+              600: '#0043d1',
+              700: '#0035a8',
+              900: '#0a1938',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Theme Initialization Script (Prevents Flash of Unstyled Content) -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('sitou_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
+
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-[#0052FF] selection:text-white">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed top-24 right-4 z-[70] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ==================== 1. HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/90 dark:bg-slate-950/90 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 sm:h-24">
+        
+        <!-- Brand Logo (Custom Vector Emblem + Typography + Slogan) -->
+        <a href="#" id="brandHomeLink" class="flex items-center gap-3 group shrink-0">
+          <!-- Vector Emblem matching SITOU GROUP AUTOMOBILE Logo -->
+          <div class="w-14 h-12 sm:w-16 sm:h-14 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 180 145" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+              <!-- Top Shield Arch -->
+              <path d="M36 48V30C36 30 62 18 90 18C118 18 144 30 144 30V54L135 52V36C135 36 113 26 90 26C67 26 45 36 45 36V48H36Z" class="fill-[#0052FF] dark:fill-white transition-colors" />
+              <!-- Bottom Shield Point -->
+              <path d="M53 106L90 132L128 102L117 103L90 123L64 105L53 106Z" class="fill-[#0052FF] dark:fill-white transition-colors" />
+              <!-- Dynamic Slash Base Line -->
+              <path d="M12 110L162 94L162 100L12 110Z" class="fill-[#0052FF] dark:fill-white transition-colors" />
+              <!-- Sleek Coupe / Sedan Silhouette -->
+              <path d="M57 62C65 49 77 45 96 45C114 45 126 51 136 62L147 67C153 70 156 76 156 83V91H143C143 82 136 76 128 76C120 76 113 82 113 91H94C94 81 86 74 76 74C66 74 58 81 58 91H32C27 91 24 87 25 81C26 74 32 69 42 66L57 62Z" class="fill-slate-900 dark:fill-white transition-colors" />
+              <!-- Windshield & Side Windows Cutout -->
+              <path d="M63 61L75 49C84 48 96 48 107 49L103 62L63 61Z" class="fill-white dark:fill-slate-950 transition-colors" />
+              <path d="M111 49C120 50 127 54 133 61L108 62L111 49Z" class="fill-white dark:fill-slate-950 transition-colors" />
+              <!-- Front Grille & Headlights -->
+              <path d="M35 76L53 78L50 84L33 82L35 76Z" class="fill-white dark:fill-slate-950 transition-colors" />
+              <path d="M27 72L34 74L32 77L26 75L27 72Z" class="fill-white dark:fill-slate-950 transition-colors" />
+              <path d="M55 75L64 73L62 77L54 78L55 75Z" class="fill-white dark:fill-slate-950 transition-colors" />
+              <!-- Front Wheel -->
+              <circle cx="76" cy="91" r="13" class="fill-slate-900 dark:fill-white stroke-white dark:stroke-slate-950 transition-colors" stroke-width="2.5" />
+              <circle cx="76" cy="91" r="6" class="fill-white dark:fill-slate-950 transition-colors" />
+              <!-- Rear Wheel -->
+              <circle cx="128" cy="91" r="10.5" class="fill-slate-900 dark:fill-white stroke-white dark:stroke-slate-950 transition-colors" stroke-width="2" />
+              <circle cx="128" cy="91" r="4.5" class="fill-white dark:fill-slate-950 transition-colors" />
+            </svg>
+          </div>
+
+          <!-- Brand Title & Official Slogan -->
+          <div class="flex flex-col">
+            <div class="font-logo italic font-black text-base sm:text-xl tracking-tight leading-none uppercase">
+              <span class="text-slate-900 dark:text-white">SITOU GROUP </span>
+              <span class="text-[#0052FF] dark:text-[#3b82f6]">AUTOMOBILE</span>
+            </div>
+            <span class="italic font-medium text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 mt-1 tracking-wide">
+              votre mobilité notre priorité
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#catalogue" class="public-nav-link hover:text-[#0052FF] dark:hover:text-white transition-colors">Catalogue</a>
+          <a href="#services" class="public-nav-link hover:text-[#0052FF] dark:hover:text-white transition-colors">Services</a>
+          <a href="#apropos" class="public-nav-link hover:text-[#0052FF] dark:hover:text-white transition-colors">À propos</a>
+          <a href="#contact" class="public-nav-link hover:text-[#0052FF] dark:hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions (Theme Toggle + WhatsApp CTA without phone number + Admin Return Pill if active) -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Active Admin Badge (Shown only when admin panel is open) -->
+          <button
+            id="exitAdminHeaderBtn"
+            type="button"
+            class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/70 border border-blue-200 dark:border-blue-800 text-[#0052FF] dark:text-blue-300 text-xs font-bold hover:bg-blue-100 transition-all"
+          >
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Retour Vitrine</span>
+          </button>
+
+          <!-- Theme Toggle Button -->
+          <button
+            id="themeToggle"
+            type="button"
+            aria-label="Changer le thème"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-all"
+          >
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+            <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-slate-700"></i>
+          </button>
+
+          <!-- Direct WhatsApp Button (Zero phone number displayed) -->
+          <a
+            href="https://wa.me/22892548434?text=Bonjour%20SITOU%20GROUP%20AUTOMOBILE%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20vos%20v%C3%A9hicules."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm shadow-emerald-600/20 transition-all active:scale-95"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Contacter sur WhatsApp</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Ouvrir le menu"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-2">
+      <a href="#catalogue" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Catalogue</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Services</a>
+      <a href="#apropos" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">À propos</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+      <div class="pt-2">
+        <a
+          href="https://wa.me/22892548434?text=Bonjour%20SITOU%20GROUP%20AUTOMOBILE%2C%20je%20souhaite%20r%C3%A9server%20ou%20acheter%20un%20v%C3%A9hicule."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Contacter sur WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC STOREFRONT VIEW ==================== -->
+  <main id="publicView">
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+      <div class="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div class="absolute -top-24 right-0 w-[500px] h-[500px] rounded-full bg-[#0052FF]/10 dark:bg-[#0052FF]/15 blur-3xl"></div>
+        <div class="absolute bottom-0 -left-24 w-[400px] h-[400px] rounded-full bg-emerald-500/10 dark:bg-emerald-500/10 blur-3xl"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200/70 dark:border-blue-800/50 text-[#0052FF] dark:text-blue-300 text-xs font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>SITOU GROUP AUTOMOBILE — Votre mobilité notre priorité</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+              L'excellence automobile en <span class="text-[#0052FF] dark:text-blue-400">location et vente</span>.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+              Parce que <strong class="font-semibold text-slate-900 dark:text-white italic">votre mobilité est notre priorité</strong>, nous mettons à votre disposition une flotte rigoureusement sélectionnée de SUV robustes, berlines de prestige et hybrides nouvelle génération au Togo, au Bénin et dans la sous-région.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a
+                href="#catalogue"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#0052FF] hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-[#0052FF]/25 transition-all active:scale-[0.98]"
+              >
+                <span>Explorer le catalogue</span>
+                <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+              </a>
+
+              <a
+                href="https://wa.me/22892548434?text=Bonjour%20SITOU%20GROUP%20AUTOMOBILE%2C%20je%20souhaite%20r%C3%A9server%20un%20v%C3%A9hicule%20ou%20obtenir%20un%20devis."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-emerald-600/20 transition-all active:scale-[0.98]"
+              >
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Réserver via WhatsApp</span>
+              </a>
+            </div>
+
+            <!-- Trust Metrics -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800">
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">100%</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Véhicules certifiés</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">24/7</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Assistance dédiée</p>
+              </div>
+              <div>
+                <p class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">Togo & Bénin</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Lomé • Cotonou</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Showcase Vehicle Visual -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-200 dark:bg-slate-900 aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1400&q=85"
+                alt="SUV Premium SITOU GROUP AUTOMOBILE"
+                onerror="this.src='https://placehold.co/1200x900/0052FF/ffffff?text=SITOU+GROUP+AUTOMOBILE'"
+                class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"></div>
+
+              <!-- Floating Card Overlay (WhatsApp Button only, no phone number) -->
+              <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 p-4 sm:p-5 rounded-2xl backdrop-blur-md bg-white/95 dark:bg-slate-900/95 border border-white/40 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#0052FF] dark:text-blue-400">Disponibilité immédiate</span>
+                  <p class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">SUV, Berlines & Hybrides</p>
+                </div>
+                <a
+                  href="https://wa.me/22892548434?text=Bonjour%20SITOU%20GROUP%20AUTOMOBILE%2C%20quels%20v%C3%A9hicules%20sont%20disponibles%20imm%C3%A9diatement%20%3F"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
+                >
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Contacter sur WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATALOGUE INTERACTIF -->
+    <section id="catalogue" class="py-16 sm:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Heading -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#0052FF] dark:text-blue-400">Notre Parc Automobile</span>
+              <span id="liveSyncBadge" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/60">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> En direct
+              </span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">
+              Catalogue Location & Vente
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+              Filtrez par formule (Location ou Vente), par catégorie ou disponibilité. Cliquez sur un véhicule pour calculer votre devis ou réserver directement sur WhatsApp.
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Rechercher un modèle (ex: Rav4, BYD...)"
+              class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0052FF] transition-all"
+            />
+          </div>
+        </div>
+
+        <!-- Filter Bar: Transaction Type Tabs + Category Pills + Status Toggle -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-8">
+          
+          <!-- Tabs: Tous / Location / Vente -->
+          <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 self-start">
+            <button
+              type="button"
+              data-type="all"
+              class="type-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm"
+            >
+              Tous les véhicules
+            </button>
+            <button
+              type="button"
+              data-type="rent"
+              class="type-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            >
+              Location
+            </button>
+            <button
+              type="button"
+              data-type="sale"
+              class="type-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            >
+              Vente
+            </button>
+          </div>
+
+          <!-- Right Filters: Categories + Available Only -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+              <button
+                type="button"
+                data-category="all"
+                class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white"
+              >
+                Toutes catégories
+              </button>
+              <button
+                type="button"
+                data-category="SUV"
+                class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-400 transition-all"
+              >
+                SUV & 4x4
+              </button>
+              <button
+                type="button"
+                data-category="Berline"
+                class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-400 transition-all"
+              >
+                Berline
+              </button>
+              <button
+                type="button"
+                data-category="Hybride"
+                class="cat-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-400 transition-all"
+              >
+                Hybride
+              </button>
+            </div>
+
+            <!-- Status Filter Select -->
+            <select
+              id="statusFilterSelect"
+              aria-label="Filtrer par disponibilité"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            >
+              <option value="all">Tous statuts</option>
+              <option value="available">Disponibles uniquement</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading Skeleton -->
+        <div id="catalogLoader" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div class="rounded-3xl bg-slate-100 dark:bg-slate-800/50 h-96 animate-pulse"></div>
+          <div class="rounded-3xl bg-slate-100 dark:bg-slate-800/50 h-96 animate-pulse hidden md:block"></div>
+          <div class="rounded-3xl bg-slate-100 dark:bg-slate-800/50 h-96 animate-pulse hidden lg:block"></div>
+        </div>
+
+        <!-- Vehicles Grid -->
+        <div id="vehicleGrid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800">
+          <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-500">
+            <i data-lucide="search-x" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Aucun véhicule trouvé</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+            Essayez de modifier vos filtres ou contactez-nous directement sur WhatsApp pour une recherche personnalisée.
+          </p>
+          <button
+            type="button"
+            id="resetFiltersBtn"
+            class="mt-5 px-5 py-2.5 rounded-xl bg-[#0052FF] text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
+          >
+            Réinitialiser les filtres
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. SERVICES & ENGAGEMENTS -->
+    <section id="services" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#0052FF] dark:text-blue-400">Pourquoi Nous Choisir</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white mt-2">
+            Des solutions de mobilité sur mesure
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+            Que vous soyez un particulier, une entreprise ou une institution en mission à Lomé ou Cotonou, SITOU GROUP AUTOMOBILE garantit fiabilité et sérénité.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Service 1 -->
+          <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] dark:text-blue-400 flex items-center justify-center mb-5">
+              <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Location Courte & Longue Durée</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+              Formules flexibles à la journée, à la semaine ou au mois, disponibles avec chauffeur professionnel bilingue ou en conduite libre.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
+              <i data-lucide="badge-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Vente Neuve & Occasion Certifiée</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+              Véhicules inspectés sur plus de 100 points de contrôle, kilométrage certifié, accompagnement administratif et immatriculation complète.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5">
+              <i data-lucide="headset" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Assistance & Support 24/7</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+              Une équipe réactive joignable à tout moment sur WhatsApp avec remplacement immédiat du véhicule en cas d'imprévu.
+            </p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-5">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Flotte Récente & Entretenue</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+              Entretien préventif systématique, climatisation optimale et assurance tous risques incluse pour circuler en toute confiance.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / CTA BANNER -->
+    <section id="apropos" class="py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-[#0052FF] via-blue-700 to-slate-900 text-white p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
+          <div class="absolute right-0 top-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="lg:col-span-8 space-y-4">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-bold uppercase tracking-wider">
+                SITOU GROUP AUTOMOBILE • Votre mobilité notre priorité
+              </span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight">
+                Vous recherchez un modèle spécifique ou un contrat entreprise ?
+              </h2>
+              <p class="text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+                Notre équipe vous accompagne pour l'importation sur commande, la gestion de flotte d'entreprise ou l'accueil VIP dès votre arrivée à l'Aéroport International Gnassingbé Eyadéma (Lomé) ou Cadjèhoun (Cotonou).
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-col justify-center">
+              <a
+                href="https://wa.me/22892548434?text=Bonjour%20SITOU%20GROUP%20AUTOMOBILE%2C%20j'aimerais%20discuter%20d'un%20besoin%20sp%C3%A9cifique%20(commande%20ou%20contrat)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base transition-all shadow-xl active:scale-95"
+              >
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Contacter sur WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ADMIN DASHBOARD VIEW (#admin) ==================== -->
+  <section id="adminView" class="hidden min-h-[82vh] py-10 sm:py-14 bg-slate-100/70 dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- 1. ADMIN LOGIN CARD (Shown if not authenticated) -->
+      <div id="adminLoginCard" class="max-w-md mx-auto my-8 p-8 sm:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl animate-fade-up">
+        <div class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/70 text-[#0052FF] dark:text-blue-400 flex items-center justify-center mx-auto mb-5">
+          <i data-lucide="shield-check" class="w-7 h-7"></i>
+        </div>
+        <div class="text-center mb-6">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#0052FF] dark:text-blue-400">Accès Réservé</span>
+          <h2 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-1">Espace Gérant</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5">
+            Connectez-vous avec votre compte administrateur Supabase pour gérer la flotte SITOU GROUP AUTOMOBILE.
+          </p>
+        </div>
+
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label for="adminEmail" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Adresse e-mail administrateur</label>
+            <input
+              type="email"
+              id="adminEmail"
+              required
+              placeholder="admin@sitougroup.com"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            />
+          </div>
+
+          <div>
+            <label for="adminPassword" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Mot de passe</label>
+            <input
+              type="password"
+              id="adminPassword"
+              required
+              placeholder="••••••••••••"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            />
+          </div>
+
+          <div id="loginErrorBox" class="hidden p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-300"></div>
+
+          <button
+            type="submit"
+            id="adminLoginSubmitBtn"
+            class="w-full py-3.5 px-5 rounded-xl bg-[#0052FF] hover:bg-blue-700 text-white font-bold text-sm shadow-lg shadow-[#0052FF]/25 transition-all flex items-center justify-center gap-2"
+          >
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Se connecter au tableau de bord</span>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center">
+          <button
+            type="button"
+            id="cancelLoginBtn"
+            class="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
+          >
+            ← Retourner à la vitrine publique
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. ADMIN WORKSPACE (Shown when authenticated) -->
+      <div id="adminDashboardContent" class="hidden space-y-8 animate-fade-up">
+        
+        <!-- Top Admin Header Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Connecté en ligne • Supabase Synchronisé
+              </span>
+              <span id="adminUserEmailBadge" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mt-2">
+              Gestion de la Flotte Automobile
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              id="openAddVehicleBtn"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0052FF] hover:bg-blue-700 text-white text-sm font-bold shadow-md shadow-[#0052FF]/20 transition-all"
+            >
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Ajouter un véhicule</span>
+            </button>
+
+            <button
+              type="button"
+              id="adminLogoutBtn"
+              class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-400 text-sm font-semibold transition-all"
+            >
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span>Déconnexion</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Stats Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total véhicules</span>
+              <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#0052FF] flex items-center justify-center">
+                <i data-lucide="car" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p id="statTotal" class="font-display font-extrabold text-3xl text-slate-900 dark:text-white mt-3">0</p>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Disponibles</span>
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p id="statAvailable" class="font-display font-extrabold text-3xl text-emerald-600 dark:text-emerald-400 mt-3">0</p>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Loués / Réservés</span>
+              <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p id="statRented" class="font-display font-extrabold text-3xl text-amber-600 dark:text-amber-400 mt-3">0</p>
+          </div>
+
+          <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">En vente</span>
+              <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 flex items-center justify-center">
+                <i data-lucide="tag" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <p id="statForSale" class="font-display font-extrabold text-3xl text-slate-900 dark:text-white mt-3">0</p>
+          </div>
+        </div>
+
+        <!-- Seed Demo Data Banner (Shown automatically when Supabase table 'vehicles' is empty) -->
+        <div id="emptyDbBanner" class="hidden p-6 rounded-3xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="database" class="w-5 h-5 text-[#0052FF]"></i>
+              <span>Votre table Supabase « vehicles » est actuellement vide</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              Cliquez sur le bouton à droite pour importer instantanément les 6 véhicules de démonstration dans votre base de données en ligne, ou ajoutez directement votre premier véhicule.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="seedDemoDataBtn"
+            class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0052FF] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md transition-all"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Initialiser le catalogue démo dans Supabase</span>
+          </button>
+        </div>
+
+        <!-- Admin Vehicles Table / Cards -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Véhicules enregistrés dans Supabase</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Toute modification ici est immédiatement visible par vos clients sur le site public.</p>
+            </div>
+            <button
+              type="button"
+              id="refreshAdminListBtn"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 self-start"
+            >
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Actualiser</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <th class="py-3.5 px-5">Véhicule</th>
+                  <th class="py-3.5 px-4">Formule</th>
+                  <th class="py-3.5 px-4">Tarif FCFA</th>
+                  <th class="py-3.5 px-4">Statut (Clic rapide)</th>
+                  <th class="py-3.5 px-5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminVehicleTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                <!-- Rows injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer id="contact" class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-200 dark:border-slate-800">
+        
+        <!-- Brand Info + Vector Logo + Official Slogan -->
+        <div class="space-y-4">
+          <a href="#" class="flex items-center gap-2.5">
+            <div class="w-12 h-10 shrink-0">
+              <svg viewBox="0 0 180 145" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <path d="M36 48V30C36 30 62 18 90 18C118 18 144 30 144 30V54L135 52V36C135 36 113 26 90 26C67 26 45 36 45 36V48H36Z" class="fill-[#0052FF] dark:fill-white" />
+                <path d="M53 106L90 132L128 102L117 103L90 123L64 105L53 106Z" class="fill-[#0052FF] dark:fill-white" />
+                <path d="M12 110L162 94L162 100L12 110Z" class="fill-[#0052FF] dark:fill-white" />
+                <path d="M57 62C65 49 77 45 96 45C114 45 126 51 136 62L147 67C153 70 156 76 156 83V91H143C143 82 136 76 128 76C120 76 113 82 113 91H94C94 81 86 74 76 74C66 74 58 81 58 91H32C27 91 24 87 25 81C26 74 32 69 42 66L57 62Z" class="fill-slate-900 dark:fill-white" />
+                <path d="M63 61L75 49C84 48 96 48 107 49L103 62L63 61Z" class="fill-white dark:fill-slate-950" />
+                <path d="M111 49C120 50 127 54 133 61L108 62L111 49Z" class="fill-white dark:fill-slate-950" />
+                <path d="M35 76L53 78L50 84L33 82L35 76Z" class="fill-white dark:fill-slate-950" />
+                <circle cx="76" cy="91" r="13" class="fill-slate-900 dark:fill-white stroke-white dark:stroke-slate-950" stroke-width="2.5" />
+                <circle cx="76" cy="91" r="6" class="fill-white dark:fill-slate-950" />
+                <circle cx="128" cy="91" r="10.5" class="fill-slate-900 dark:fill-white stroke-white dark:stroke-slate-950" stroke-width="2" />
+                <circle cx="128" cy="91" r="4.5" class="fill-white dark:fill-slate-950" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-logo italic font-black text-sm leading-none uppercase">
+                <span class="text-slate-900 dark:text-white">SITOU GROUP </span>
+                <span class="text-[#0052FF] dark:text-blue-400">AUTOMOBILE</span>
+              </p>
+              <p class="italic text-[11px] text-slate-600 dark:text-slate-400 mt-1">votre mobilité notre priorité</p>
+            </div>
+          </a>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Votre partenaire de confiance pour la location et la vente de véhicules modernes, fiables et élégants au Togo, au Bénin et dans la sous-région.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="#catalogue" class="hover:text-[#0052FF] dark:hover:text-white transition-colors">Catalogue véhicules</a></li>
+            <li><a href="#services" class="hover:text-[#0052FF] dark:hover:text-white transition-colors">Location courte & longue durée</a></li>
+            <li><a href="#services" class="hover:text-[#0052FF] dark:hover:text-white transition-colors">Vente de véhicules certifiés</a></li>
+            <li><a href="#apropos" class="hover:text-[#0052FF] dark:hover:text-white transition-colors">À propos de SITOU GROUP</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details (WhatsApp button only, zero phone number text) -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-4">Contact Direct</h4>
+          <ul class="space-y-3.5 text-sm text-slate-600 dark:text-slate-400">
+            <li>
+              <a
+                href="https://wa.me/22892548434?text=Bonjour%20SITOU%20GROUP%20AUTOMOBILE%2C%20je%20souhaite%20entrer%20en%20contact%20avec%20un%20conseiller."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Contacter sur WhatsApp</span>
+              </a>
+            </li>
+            <li class="flex items-start gap-2.5 pt-1">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#0052FF] dark:text-blue-400 shrink-0 mt-0.5"></i>
+              <span>Lomé (Togo) & Cotonou (Bénin) — Sous-région</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hours -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-4">Horaires & Permanence</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex justify-between">
+              <span>Lundi – Samedi :</span>
+              <span class="font-medium text-slate-900 dark:text-white">08h00 – 19h00</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Dimanche :</span>
+              <span class="font-medium text-slate-900 dark:text-white">Sur rendez-vous</span>
+            </li>
+            <li class="pt-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Assistance client 24h/24 - 7j/7
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <p>© <span id="currentYear"></span> SITOU GROUP AUTOMOBILE — <span class="italic">votre mobilité notre priorité</span>. Tous droits réservés.</p>
+        <div class="flex items-center gap-4">
+          <span>Location & Vente de véhicules</span>
+          <button
+            type="button"
+            id="openAdminFooterBtn"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold transition-colors"
+          >
+            <i data-lucide="lock" class="w-3 h-3"></i>
+            <span>Espace Gérant</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a
+    href="https://wa.me/22892548434?text=Bonjour%20SITOU%20GROUP%20AUTOMOBILE%2C%20je%20visite%20votre%20site%20web%20et%20j'ai%20une%20question."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contacter SITOU GROUP AUTOMOBILE sur WhatsApp"
+    class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3.5 rounded-full shadow-xl shadow-emerald-600/30 transition-all hover:scale-105 active:scale-95"
+  >
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+    <span class="hidden sm:inline font-semibold text-sm pr-1">WhatsApp</span>
+  </a>
+
+  <!-- ==================== 4. PUBLIC VEHICLE DETAIL & BOOKING MODAL ==================== -->
+  <div
+    id="vehicleModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-3xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto animate-fade-up">
+      
+      <!-- Close Modal Button -->
+      <button
+        type="button"
+        id="closeModalBtn"
+        aria-label="Fermer"
+        class="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-white/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 shadow-md transition-colors"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        
+        <!-- Left Side: Vehicle Image & Specs -->
+        <div class="md:col-span-5 bg-slate-100 dark:bg-slate-950 flex flex-col">
+          <div class="relative h-56 md:h-64">
+            <img
+              id="modalImg"
+              src=""
+              alt=""
+              class="w-full h-full object-cover"
+            />
+            <div id="modalBadges" class="absolute top-4 left-4 flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div>
+              <span id="modalCategory" class="text-xs font-bold uppercase tracking-wider text-[#0052FF] dark:text-blue-400"></span>
+              <h3 id="modalTitle" class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-1"></h3>
+              <p id="modalStatusNotice" class="text-xs font-semibold mt-2"></p>
+            </div>
+
+            <!-- Key Specs Grid -->
+            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                <i data-lucide="settings-2" class="w-4 h-4 text-slate-400"></i>
+                <span id="modalTransmission"></span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                <i data-lucide="fuel" class="w-4 h-4 text-slate-400"></i>
+                <span id="modalFuel"></span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                <i data-lucide="users" class="w-4 h-4 text-slate-400"></i>
+                <span id="modalSeats"></span>
+              </div>
+              <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                <i data-lucide="calendar" class="w-4 h-4 text-slate-400"></i>
+                <span id="modalYear"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Booking / Purchase Configurator -->
+        <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div>
+            <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">Configurez votre demande</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Sélectionnez votre formule pour générer votre message WhatsApp.</p>
+
+            <!-- Mode Switcher (Location vs Achat) -->
+            <div id="modalModeWrapper" class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 mt-5">
+              <button
+                type="button"
+                id="modeRentBtn"
+                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all"
+              >
+                Location
+              </button>
+              <button
+                type="button"
+                id="modeBuyBtn"
+                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all"
+              >
+                Achat
+              </button>
+            </div>
+
+            <!-- RENT FORM -->
+            <div id="rentFormSection" class="mt-5 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="startDate" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Date de début</label>
+                  <input
+                    type="date"
+                    id="startDate"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                  />
+                </div>
+                <div>
+                  <label for="endDate" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Date de fin</label>
+                  <input
+                    type="date"
+                    id="endDate"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                  />
+                </div>
+              </div>
+
+              <!-- Driver Option -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Option chauffeur</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 text-xs font-medium">
+                    <input type="radio" name="driverOption" value="Sans chauffeur" checked class="accent-[#0052FF]" />
+                    <span>Sans chauffeur</span>
+                  </label>
+                  <label class="cursor-pointer flex items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 text-xs font-medium">
+                    <input type="radio" name="driverOption" value="Avec chauffeur" class="accent-[#0052FF]" />
+                    <span>Avec chauffeur</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Estimated Cost Box -->
+              <div class="p-4 rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-800/60 flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400">
+                    Tarif : <strong id="modalDailyRate" class="text-slate-900 dark:text-white"></strong> / jour
+                  </p>
+                  <p id="rentDurationLabel" class="text-xs font-semibold text-[#0052FF] dark:text-blue-400 mt-0.5">
+                    Durée : 1 jour
+                  </p>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Total estimé</span>
+                  <span id="rentTotalEstimate" class="font-display font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BUY FORM -->
+            <div id="buyFormSection" class="hidden mt-5 space-y-4">
+              <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-800/50">
+                <span class="text-xs text-slate-600 dark:text-slate-400 block">Prix de vente affiché</span>
+                <span id="modalSalePrice" class="font-display font-extrabold text-2xl text-slate-900 dark:text-white mt-0.5 block"></span>
+                <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium mt-1 inline-block">
+                  ✓ Véhicule inspecté, papiers à jour et disponible
+                </span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Objet de votre démarche</label>
+                <select
+                  id="buyIntent"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+                >
+                  <option value="Demande d'essai routier et visite">Planifier un essai routier / visite</option>
+                  <option value="Demande d'offre commerciale / devis">Recevoir une offre commerciale détaillée</option>
+                  <option value="Achat immédiat">Achat immédiat (vérifier disponibilité)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Finalize CTA (Zero phone number displayed) -->
+          <div class="space-y-2.5 pt-2">
+            <a
+              id="whatsappFinalizeBtn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition-all active:scale-[0.98]"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Réserver via WhatsApp</span>
+            </a>
+            <p class="text-[11px] text-center text-slate-400">
+              Redirection directe vers un conseiller SITOU GROUP AUTOMOBILE sur WhatsApp
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN ADD / EDIT VEHICLE MODAL ==================== -->
+  <div
+    id="adminFormModal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto animate-fade-up">
+      <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#0052FF] dark:text-blue-400">Catalogue Supabase</span>
+          <h3 id="adminFormModalTitle" class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-0.5">Ajouter un véhicule</h3>
+        </div>
+        <button
+          type="button"
+          id="closeAdminFormBtn"
+          class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="vehicleCrudForm" class="p-6 sm:p-8 space-y-5">
+        <input type="hidden" id="editVehicleId" />
+
+        <!-- Photo Upload + Preview -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-slate-300 dark:border-slate-700 flex flex-col sm:flex-row items-center gap-4">
+          <img
+            id="formImagePreview"
+            src="https://placehold.co/400x260/0052FF/ffffff?text=Photo+Vehicule"
+            alt="Aperçu véhicule"
+            class="w-full sm:w-36 h-24 object-cover rounded-xl bg-slate-200 dark:bg-slate-800 shrink-0"
+          />
+          <div class="flex-1 w-full space-y-2">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              Photo du véhicule (Bucket Supabase <code class="text-[#0052FF]">cars-photos</code>)
+            </label>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0052FF] hover:bg-blue-700 text-white text-xs font-semibold transition-colors">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                <span id="uploadBtnLabel">Choisir une photo</span>
+                <input type="file" id="carPhotoInput" accept="image/*" class="hidden" />
+              </label>
+              <span id="uploadStatusText" class="text-[11px] text-slate-500 dark:text-slate-400">JPG, PNG ou WebP</span>
+            </div>
+            <input
+              type="url"
+              id="fieldImageUrl"
+              placeholder="Ou collez directement une URL d'image (https://...)"
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fieldName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nom & Modèle *</label>
+            <input
+              type="text"
+              id="fieldName"
+              required
+              placeholder="ex: Toyota RAV4 Adventure"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            />
+          </div>
+
+          <div>
+            <label for="fieldCategory" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Catégorie *</label>
+            <select
+              id="fieldCategory"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            >
+              <option value="SUV">SUV</option>
+              <option value="Berline">Berline</option>
+              <option value="Hybride">Hybride</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fieldType" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Formule *</label>
+            <select
+              id="fieldType"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            >
+              <option value="rent">Location (Tarif / jour)</option>
+              <option value="sale">Vente (Prix total)</option>
+              <option value="both">Location & Vente</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fieldPrice" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Prix en FCFA *</label>
+            <input
+              type="number"
+              id="fieldPrice"
+              required
+              min="1000"
+              step="500"
+              placeholder="ex: 55000 (ou 18500000 pour vente)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            />
+          </div>
+
+          <div>
+            <label for="fieldTransmission" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Transmission</label>
+            <select
+              id="fieldTransmission"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            >
+              <option value="Automatique">Automatique</option>
+              <option value="Manuelle">Manuelle</option>
+              <option value="Automatique e-CVT">Automatique e-CVT</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fieldFuel" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Motorisation / Carburant</label>
+            <select
+              id="fieldFuel"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+            >
+              <option value="Essence">Essence</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Hybride">Hybride</option>
+              <option value="Électrique">Électrique</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="fieldSeats" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Places</label>
+              <input
+                type="number"
+                id="fieldSeats"
+                value="5"
+                min="2"
+                max="15"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+              />
+            </div>
+            <div>
+              <label for="fieldYear" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Année</label>
+              <input
+                type="number"
+                id="fieldYear"
+                value="2024"
+                min="2005"
+                max="2027"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="fieldStatus" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Statut</label>
+              <select
+                id="fieldStatus"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+              >
+                <option value="available">Disponible</option>
+                <option value="rented">Loué / Réservé</option>
+                <option value="sold">Vendu</option>
+              </select>
+            </div>
+            <div>
+              <label for="fieldBadge" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Badge (optionnel)</label>
+              <input
+                type="text"
+                id="fieldBadge"
+                placeholder="ex: Nouveau, Promo"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0052FF]"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+          <button
+            type="button"
+            id="cancelCrudFormBtn"
+            class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            id="saveVehicleSubmitBtn"
+            class="px-6 py-2.5 rounded-xl bg-[#0052FF] hover:bg-blue-700 text-white text-sm font-bold shadow-md shadow-[#0052FF]/20 transition-all flex items-center gap-2"
+          >
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Enregistrer dans Supabase</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION & SUPABASE LOGIC ==================== -->
+  <script>
+    // ==================== 1. SUPABASE CONFIGURATION ====================
+    const SUPABASE_URL = 'https://xydsierimmchojddgbyl.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_qDwEES1AiEyJQwxM9jyD4Q_7gLXdcO4';
+    const WHATSAPP_NUMBER = '22892548434';
+
+    // Initialize Supabase Client
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Fallback initial vehicles (Displayed if 'vehicles' table is empty on first launch, and used for 1-click DB seeding)
+    const INITIAL_DEMO_VEHICLES = [
+      {
+        name: 'Toyota RAV4 Adventure',
+        category: 'SUV',
+        type: 'both',
+        price: 55000,
+        transmission: 'Automatique',
+        fuel: 'Essence',
+        seats: 5,
+        year: 2023,
+        status: 'available',
+        badge: 'Populaire',
+        image_url: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        name: 'BYD Song Plus DM-i Hybride',
+        category: 'Hybride',
+        type: 'both',
+        price: 65000,
+        transmission: 'Automatique e-CVT',
+        fuel: 'Hybride',
+        seats: 5,
+        year: 2024,
+        status: 'available',
+        badge: 'Nouveau',
+        image_url: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        name: 'Haval H6 Supreme',
+        category: 'SUV',
+        type: 'rent',
+        price: 50000,
+        transmission: 'Automatique',
+        fuel: 'Essence',
+        seats: 5,
+        year: 2023,
+        status: 'available',
+        badge: '',
+        image_url: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        name: 'Toyota Fortuner 4x4',
+        category: 'SUV',
+        type: 'both',
+        price: 80000,
+        transmission: 'Automatique',
+        fuel: 'Diesel',
+        seats: 7,
+        year: 2023,
+        status: 'available',
+        badge: 'VIP 4x4',
+        image_url: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        name: 'Peugeot 408 GT Fastback',
+        category: 'Berline',
+        type: 'rent',
+        price: 60000,
+        transmission: 'Automatique',
+        fuel: 'Essence',
+        seats: 5,
+        year: 2024,
+        status: 'available',
+        badge: '',
+        image_url: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        name: 'Toyota Corolla Cross Hybride',
+        category: 'Hybride',
+        type: 'sale',
+        price: 19900000,
+        transmission: 'Automatique e-CVT',
+        fuel: 'Hybride',
+        seats: 5,
+        year: 2024,
+        status: 'available',
+        badge: 'Vente Certifiée',
+        image_url: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=80'
+      }
+    ];
+
+    // Application State
+    let vehiclesList = [];
+    let isUsingFallbackDemo = false;
+    let activeType = 'all';
+    let activeCategory = 'all';
+    let activeStatusFilter = 'all';
+    let searchQuery = '';
+    let selectedVehicle = null;
+    let modalMode = 'rent';
+    let currentAdminSession = null;
+
+    // ==================== 2. UTILITIES & TOASTS ====================
+    function formatFCFA(amount) {
+      if (!amount && amount !== 0) return '';
+      return Math.round(Number(amount)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' FCFA';
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors =
+        type === 'error'
+          ? 'bg-rose-600 text-white'
+          : type === 'info'
+          ? 'bg-slate-900 dark:bg-slate-800 text-white'
+          : 'bg-emerald-600 text-white';
+
+      toast.className = `pointer-events-auto px-4 py-3.5 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-fade-up ${colors}`;
+      toast.innerHTML = `
+        <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    // ==================== 3. LOAD VEHICLES FROM SUPABASE ====================
+    async function fetchVehiclesFromSupabase() {
+      const loader = document.getElementById('catalogLoader');
+      const grid = document.getElementById('vehicleGrid');
+      const liveSyncBadge = document.getElementById('liveSyncBadge');
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('vehicles')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) throw error;
+
+        if (data && data.length > 0) {
+          vehiclesList = data;
+          isUsingFallbackDemo = false;
+          liveSyncBadge.classList.remove('hidden');
+          liveSyncBadge.classList.add('inline-flex');
+        } else {
+          // Table is currently empty: display fallback demo items on storefront until admin populates DB
+          vehiclesList = INITIAL_DEMO_VEHICLES.map((item, idx) => ({
+            ...item,
+            id: `demo-${idx + 1}`,
+            isDemo: true
+          }));
+          isUsingFallbackDemo = true;
+          liveSyncBadge.classList.add('hidden');
+        }
+      } catch (err) {
+        console.error('Erreur chargement Supabase:', err);
+        vehiclesList = INITIAL_DEMO_VEHICLES.map((item, idx) => ({
+          ...item,
+          id: `demo-${idx + 1}`,
+          isDemo: true
+        }));
+        isUsingFallbackDemo = true;
+      } finally {
+        loader.classList.add('hidden');
+        grid.classList.remove('hidden');
+        renderPublicCatalogue();
+        if (currentAdminSession) {
+          renderAdminDashboard();
+        }
+      }
+    }
+
+    // Helper to determine rent/sale capabilities from 'type' column ('rent' | 'sale' | 'both')
+    function getVehicleCapabilities(car) {
+      const t = (car.type || 'rent').toLowerCase();
+      return {
+        canRent: t === 'rent' || t === 'both',
+        canSell: t === 'sale' || t === 'both'
+      };
+    }
+
+    // ==================== 4. RENDER PUBLIC STOREFRONT ====================
+    function renderPublicCatalogue() {
+      const vehicleGrid = document.getElementById('vehicleGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      const filtered = vehiclesList.filter((v) => {
+        const { canRent, canSell } = getVehicleCapabilities(v);
+        const matchesType =
+          activeType === 'all' ||
+          (activeType === 'rent' && canRent) ||
+          (activeType === 'sale' && canSell);
+
+        const matchesCategory =
+          activeCategory === 'all' || (v.category || '').toLowerCase() === activeCategory.toLowerCase();
+
+        const matchesStatus =
+          activeStatusFilter === 'all' || (v.status || 'available') === 'available';
+
+        const matchesSearch =
+          (v.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+          (v.category || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+          (v.fuel || '').toLowerCase().includes(searchQuery.toLowerCase());
+
+        return matchesType && matchesCategory && matchesStatus && matchesSearch;
+      });
+
+      vehicleGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        vehicleGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      vehicleGrid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      filtered.forEach((car) => {
+        const { canRent, canSell } = getVehicleCapabilities(car);
+        const status = car.status || 'available';
+        const isAvailable = status === 'available';
+
+        const card = document.createElement('article');
+        card.className =
+          'group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer';
+        card.onclick = () => openVehicleModal(car.id);
+
+        // Top Left Badges
+        let badgesHTML = '';
+        if (canRent) {
+          badgesHTML += `<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#0052FF] text-white shadow-sm">Location</span>`;
+        }
+        if (canSell) {
+          badgesHTML += `<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950 shadow-sm">Vente</span>`;
+        }
+        if (car.badge) {
+          badgesHTML += `<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-900/85 text-white backdrop-blur-md shadow-sm">${car.badge}</span>`;
+        }
+
+        // Status Pill (Top Right)
+        let statusPillHTML = '';
+        if (status === 'available') {
+          statusPillHTML = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/95 text-white shadow-sm">Disponible</span>`;
+        } else if (status === 'rented') {
+          statusPillHTML = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/95 text-slate-950 shadow-sm">Loué / Réservé</span>`;
+        } else {
+          statusPillHTML = `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-600/95 text-white shadow-sm">Vendu</span>`;
+        }
+
+        // Price Display
+        let pricingHTML = '';
+        if (car.type === 'sale') {
+          pricingHTML = `
+            <div>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Prix de vente</span>
+              <span class="font-display font-extrabold text-xl text-amber-600 dark:text-amber-400">${formatFCFA(car.price)}</span>
+            </div>
+          `;
+        } else {
+          pricingHTML = `
+            <div>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400 block">${car.type === 'both' ? 'Location dès / Offre vente' : 'Tarif location'}</span>
+              <span class="font-display font-extrabold text-xl text-slate-900 dark:text-white">${formatFCFA(car.price)} <span class="text-xs font-normal text-slate-500">/ jour</span></span>
+            </div>
+          `;
+        }
+
+        const imgUrl = car.image_url || `https://placehold.co/800x500/0052FF/ffffff?text=${encodeURIComponent(car.name)}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="relative aspect-[16/10] bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <img
+                src="${imgUrl}"
+                alt="${car.name}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x500/1e293b/ffffff?text=${encodeURIComponent(car.name)}'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${!isAvailable ? 'opacity-80' : ''}"
+              />
+              <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
+                ${badgesHTML}
+              </div>
+              <div class="absolute top-3.5 right-3.5">
+                ${statusPillHTML}
+              </div>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/75 text-white backdrop-blur-md">
+                ${car.year || 2024}
+              </span>
+            </div>
+
+            <div class="p-6 pb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#0052FF] dark:text-blue-400">${car.category}</span>
+              <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mt-1 group-hover:text-[#0052FF] dark:group-hover:text-blue-400 transition-colors">
+                ${car.name}
+              </h3>
+
+              <div class="flex flex-wrap items-center gap-2.5 mt-4 text-xs text-slate-600 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1.5 rounded-lg">
+                  <i data-lucide="settings-2" class="w-3.5 h-3.5"></i> ${car.transmission || 'Automatique'}
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1.5 rounded-lg">
+                  <i data-lucide="fuel" class="w-3.5 h-3.5"></i> ${car.fuel || 'Essence'}
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1.5 rounded-lg">
+                  <i data-lucide="users" class="w-3.5 h-3.5"></i> ${car.seats || 5} places
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-col gap-4">
+            ${pricingHTML}
+            <button
+              type="button"
+              class="w-full py-3 px-4 rounded-xl bg-slate-900 group-hover:bg-[#0052FF] dark:bg-slate-800 dark:group-hover:bg-[#0052FF] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>${isAvailable ? 'Réserver / Demander une offre' : 'Vérifier prochaine disponibilité'}</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+
+        vehicleGrid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Filter Event Listeners
+    document.querySelectorAll('.type-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.type-tab').forEach((t) => {
+          t.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          t.classList.add('text-slate-600', 'dark:text-slate-400');
+        });
+        tab.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+        tab.classList.remove('text-slate-600', 'dark:text-slate-400');
+        activeType = tab.dataset.type;
+        renderPublicCatalogue();
+      });
+    });
+
+    document.querySelectorAll('.cat-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.cat-pill').forEach((p) => {
+          p.classList.remove('bg-slate-900', 'text-white', 'border-slate-900', 'dark:bg-white', 'dark:text-slate-950', 'dark:border-white');
+          p.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-800');
+        });
+        pill.classList.add('bg-slate-900', 'text-white', 'border-slate-900', 'dark:bg-white', 'dark:text-slate-950', 'dark:border-white');
+        pill.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-800');
+        activeCategory = pill.dataset.category;
+        renderPublicCatalogue();
+      });
+    });
+
+    document.getElementById('statusFilterSelect').addEventListener('change', (e) => {
+      activeStatusFilter = e.target.value;
+      renderPublicCatalogue();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderPublicCatalogue();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeType = 'all';
+      activeCategory = 'all';
+      activeStatusFilter = 'all';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('statusFilterSelect').value = 'all';
+      document.querySelectorAll('.type-tab')[0].click();
+      document.querySelectorAll('.cat-pill')[0].click();
+    });
+
+    // ==================== 5. PUBLIC BOOKING / QUOTE MODAL ====================
+    const vehicleModal = document.getElementById('vehicleModal');
+    const modeRentBtn = document.getElementById('modeRentBtn');
+    const modeBuyBtn = document.getElementById('modeBuyBtn');
+    const rentFormSection = document.getElementById('rentFormSection');
+    const buyFormSection = document.getElementById('buyFormSection');
+    const startDateInput = document.getElementById('startDate');
+    const endDateInput = document.getElementById('endDate');
+    const buyIntentSelect = document.getElementById('buyIntent');
+    const whatsappFinalizeBtn = document.getElementById('whatsappFinalizeBtn');
+
+    function initDefaultDates() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      const returnDay = new Date(tomorrow);
+      returnDay.setDate(tomorrow.getDate() + 2);
+
+      const formatISO = (d) => d.toISOString().split('T')[0];
+      startDateInput.min = formatISO(today);
+      startDateInput.value = formatISO(tomorrow);
+      endDateInput.min = formatISO(tomorrow);
+      endDateInput.value = formatISO(returnDay);
+    }
+
+    function openVehicleModal(vehicleId) {
+      selectedVehicle = vehiclesList.find((v) => String(v.id) === String(vehicleId));
+      if (!selectedVehicle) return;
+
+      const { canRent, canSell } = getVehicleCapabilities(selectedVehicle);
+
+      document.getElementById('modalImg').src =
+        selectedVehicle.image_url || `https://placehold.co/800x500/0052FF/ffffff?text=${encodeURIComponent(selectedVehicle.name)}`;
+      document.getElementById('modalImg').alt = selectedVehicle.name;
+      document.getElementById('modalCategory').textContent = selectedVehicle.category;
+      document.getElementById('modalTitle').textContent = selectedVehicle.name;
+      document.getElementById('modalTransmission').textContent = selectedVehicle.transmission || 'Automatique';
+      document.getElementById('modalFuel').textContent = selectedVehicle.fuel || 'Essence';
+      document.getElementById('modalSeats').textContent = `${selectedVehicle.seats || 5} places`;
+      document.getElementById('modalYear').textContent = `Année ${selectedVehicle.year || 2024}`;
+
+      const statusNotice = document.getElementById('modalStatusNotice');
+      const status = selectedVehicle.status || 'available';
+      if (status === 'available') {
+        statusNotice.textContent = '✓ Véhicule disponible immédiatement';
+        statusNotice.className = 'text-xs font-semibold mt-2 text-emerald-600 dark:text-emerald-400';
+      } else if (status === 'rented') {
+        statusNotice.textContent = '⏳ Actuellement en location — réservez pour les prochaines dates';
+        statusNotice.className = 'text-xs font-semibold mt-2 text-amber-600 dark:text-amber-400';
+      } else {
+        statusNotice.textContent = '• Véhicule vendu — demandez un modèle équivalent sur commande';
+        statusNotice.className = 'text-xs font-semibold mt-2 text-rose-600 dark:text-rose-400';
+      }
+
+      const modalBadges = document.getElementById('modalBadges');
+      modalBadges.innerHTML = '';
+      if (canRent) {
+        modalBadges.innerHTML += `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#0052FF] text-white">Location</span>`;
+      }
+      if (canSell) {
+        modalBadges.innerHTML += `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950">Vente</span>`;
+      }
+
+      modeRentBtn.style.display = canRent ? 'block' : 'none';
+      modeBuyBtn.style.display = canSell ? 'block' : 'none';
+
+      if (canRent && !canSell) {
+        document.getElementById('modalModeWrapper').classList.replace('grid-cols-2', 'grid-cols-1');
+        setModalMode('rent');
+      } else if (!canRent && canSell) {
+        document.getElementById('modalModeWrapper').classList.replace('grid-cols-2', 'grid-cols-1');
+        setModalMode('buy');
+      } else {
+        document.getElementById('modalModeWrapper').classList.replace('grid-cols-1', 'grid-cols-2');
+        setModalMode(activeType === 'sale' ? 'buy' : 'rent');
+      }
+
+      initDefaultDates();
+      updateCalculationAndWhatsAppLink();
+
+      vehicleModal.classList.remove('hidden');
+      vehicleModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeVehicleModal() {
+      vehicleModal.classList.add('hidden');
+      vehicleModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function setModalMode(mode) {
+      modalMode = mode;
+      if (mode === 'rent') {
+        modeRentBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm';
+        modeBuyBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-500 dark:text-slate-400';
+        rentFormSection.classList.remove('hidden');
+        buyFormSection.classList.add('hidden');
+      } else {
+        modeBuyBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm';
+        modeRentBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-500 dark:text-slate-400';
+        buyFormSection.classList.remove('hidden');
+        rentFormSection.classList.add('hidden');
+      }
+      updateCalculationAndWhatsAppLink();
+    }
+
+    function updateCalculationAndWhatsAppLink() {
+      if (!selectedVehicle) return;
+      let message = '';
+
+      if (modalMode === 'rent') {
+        const start = new Date(startDateInput.value);
+        const end = new Date(endDateInput.value);
+        if (end < start) {
+          endDateInput.value = startDateInput.value;
+        }
+
+        const validStart = new Date(startDateInput.value);
+        const validEnd = new Date(endDateInput.value);
+        const diffTime = Math.abs(validEnd - validStart);
+        const days = Math.max(1, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+        const dailyRate = selectedVehicle.type === 'sale' ? 55000 : Number(selectedVehicle.price);
+        const total = days * dailyRate;
+
+        const driverChoice = document.querySelector('input[name="driverOption"]:checked')?.value || 'Sans chauffeur';
+
+        document.getElementById('modalDailyRate').textContent = formatFCFA(dailyRate);
+        document.getElementById('rentDurationLabel').textContent = `Durée : ${days} jour${days > 1 ? 's' : ''}`;
+        document.getElementById('rentTotalEstimate').textContent = formatFCFA(total);
+
+        const formattedStart = validStart.toLocaleDateString('fr-FR');
+        const formattedEnd = validEnd.toLocaleDateString('fr-FR');
+
+        message = `Bonjour SITOU GROUP AUTOMOBILE,\nJe souhaite réserver en *LOCATION* le véhicule suivant :\n• *Modèle :* ${selectedVehicle.name} (${selectedVehicle.year || 2024})\n• *Dates :* Du ${formattedStart} au ${formattedEnd} (${days} jour${days > 1 ? 's' : ''})\n• *Formule :* ${driverChoice}\n• *Estimation totale :* ${formatFCFA(total)}\n\nMerci de me confirmer sa disponibilité.`;
+      } else {
+        const salePriceDisplay = selectedVehicle.type === 'rent' ? 'Sur devis' : formatFCFA(selectedVehicle.price);
+        document.getElementById('modalSalePrice').textContent = salePriceDisplay;
+        const intent = buyIntentSelect.value;
+
+        message = `Bonjour SITOU GROUP AUTOMOBILE,\nJe suis intéressé(e) par l'*ACHAT* du véhicule suivant :\n• *Modèle :* ${selectedVehicle.name} (${selectedVehicle.year || 2024})\n• *Tarif affiché :* ${salePriceDisplay}\n• *Demande :* ${intent}\n\nMerci de me recontacter pour la suite.`;
+      }
+
+      whatsappFinalizeBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    modeRentBtn.addEventListener('click', () => setModalMode('rent'));
+    modeBuyBtn.addEventListener('click', () => setModalMode('buy'));
+    document.getElementById('closeModalBtn').addEventListener('click', closeVehicleModal);
+    vehicleModal.addEventListener('click', (e) => {
+      if (e.target === vehicleModal) closeVehicleModal();
+    });
+    startDateInput.addEventListener('change', () => {
+      endDateInput.min = startDateInput.value;
+      updateCalculationAndWhatsAppLink();
+    });
+    endDateInput.addEventListener('change', updateCalculationAndWhatsAppLink);
+    buyIntentSelect.addEventListener('change', updateCalculationAndWhatsAppLink);
+    document.querySelectorAll('input[name="driverOption"]').forEach((radio) => {
+      radio.addEventListener('change', updateCalculationAndWhatsAppLink);
+    });
+
+    // ==================== 6. ADMIN NAVIGATION & SUPABASE AUTH ====================
+    const publicView = document.getElementById('publicView');
+    const adminView = document.getElementById('adminView');
+    const exitAdminHeaderBtn = document.getElementById('exitAdminHeaderBtn');
+    const adminLoginCard = document.getElementById('adminLoginCard');
+    const adminDashboardContent = document.getElementById('adminDashboardContent');
+
+    function switchToAdminView() {
+      publicView.classList.add('hidden');
+      adminView.classList.remove('hidden');
+      exitAdminHeaderBtn.classList.remove('hidden');
+      exitAdminHeaderBtn.classList.add('inline-flex');
+      window.location.hash = 'admin';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      checkAdminSession();
+      lucide.createIcons();
+    }
+
+    function switchToPublicView() {
+      adminView.classList.add('hidden');
+      publicView.classList.remove('hidden');
+      exitAdminHeaderBtn.classList.add('hidden');
+      exitAdminHeaderBtn.classList.remove('inline-flex');
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('openAdminFooterBtn').addEventListener('click', switchToAdminView);
+    exitAdminHeaderBtn.addEventListener('click', switchToPublicView);
+    document.getElementById('cancelLoginBtn').addEventListener('click', switchToPublicView);
+    document.getElementById('brandHomeLink').addEventListener('click', (e) => {
+      if (!adminView.classList.contains('hidden')) {
+        e.preventDefault();
+        switchToPublicView();
+      }
+    });
+    document.querySelectorAll('.public-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!adminView.classList.contains('hidden')) {
+          switchToPublicView();
+        }
+      });
+    });
+
+    async function checkAdminSession() {
+      const { data } = await supabaseClient.auth.getSession();
+      currentAdminSession = data?.session || null;
+
+      if (currentAdminSession) {
+        adminLoginCard.classList.add('hidden');
+        adminDashboardContent.classList.remove('hidden');
+        document.getElementById('adminUserEmailBadge').textContent = currentAdminSession.user.email;
+        renderAdminDashboard();
+      } else {
+        adminLoginCard.classList.remove('hidden');
+        adminDashboardContent.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    // Admin Login Form Submit
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      const submitBtn = document.getElementById('adminLoginSubmitBtn');
+      const errorBox = document.getElementById('loginErrorBox');
+
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Connexion en cours...</span>`;
+      lucide.createIcons();
+
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        currentAdminSession = data.session;
+        showToast('Connexion réussie à l’espace gérant !');
+        await fetchVehiclesFromSupabase();
+        checkAdminSession();
+      } catch (err) {
+        errorBox.textContent = err.message === 'Invalid login credentials'
+          ? 'Identifiants incorrects. Vérifiez votre e-mail et mot de passe créés dans Supabase.'
+          : `Erreur de connexion : ${err.message}`;
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i><span>Se connecter au tableau de bord</span>`;
+        lucide.createIcons();
+      }
+    });
+
+    // Admin Logout
+    document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+      await supabaseClient.auth.signOut();
+      currentAdminSession = null;
+      showToast('Déconnexion effectuée.', 'info');
+      checkAdminSession();
+    });
+
+    // ==================== 7. ADMIN DASHBOARD & CRUD OPERATIONS ====================
+    function renderAdminDashboard() {
+      const realVehicles = isUsingFallbackDemo ? [] : vehiclesList;
+
+      // Update KPI Stats
+      document.getElementById('statTotal').textContent = realVehicles.length;
+      document.getElementById('statAvailable').textContent = realVehicles.filter((v) => v.status === 'available').length;
+      document.getElementById('statRented').textContent = realVehicles.filter((v) => v.status === 'rented').length;
+      document.getElementById('statForSale').textContent = realVehicles.filter((v) => v.type === 'sale' || v.type === 'both').length;
+
+      // Show or hide Empty DB Seed Banner
+      const emptyDbBanner = document.getElementById('emptyDbBanner');
+      if (realVehicles.length === 0) {
+        emptyDbBanner.classList.remove('hidden');
+      } else {
+        emptyDbBanner.classList.add('hidden');
+      }
+
+      // Render Table Rows
+      const tbody = document.getElementById('adminVehicleTableBody');
+      tbody.innerHTML = '';
+
+      if (realVehicles.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-12 px-6 text-center text-sm text-slate-500 dark:text-slate-400">
+              Aucun véhicule enregistré dans votre table Supabase pour le moment. Cliquez sur <strong>« Ajouter un véhicule »</strong> ou importez le catalogue de démonstration ci-dessus.
+            </td>
+          </tr>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      realVehicles.forEach((car) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors';
+
+        const typeLabel =
+          car.type === 'rent' ? 'Location' : car.type === 'sale' ? 'Vente' : 'Location & Vente';
+
+        let statusBtnHTML = '';
+        if (car.status === 'available') {
+          statusBtnHTML = `
+            <button type="button" onclick="quickToggleStatus('${car.id}', 'available')" title="Cliquer pour passer en Loué/Réservé"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 hover:opacity-80 transition-opacity">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Disponible
+            </button>
+          `;
+        } else if (car.status === 'rented') {
+          statusBtnHTML = `
+            <button type="button" onclick="quickToggleStatus('${car.id}', 'rented')" title="Cliquer pour remettre Disponible"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800 hover:opacity-80 transition-opacity">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Loué / Réservé
+            </button>
+          `;
+        } else {
+          statusBtnHTML = `
+            <button type="button" onclick="quickToggleStatus('${car.id}', 'sold')" title="Cliquer pour remettre Disponible"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800 hover:opacity-80 transition-opacity">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> Vendu
+            </button>
+          `;
+        }
+
+        const thumb = car.image_url || `https://placehold.co/120x80/0052FF/ffffff?text=Auto`;
+
+        tr.innerHTML = `
+          <td class="py-4 px-5">
+            <div class="flex items-center gap-3.5">
+              <img src="${thumb}" alt="${car.name}" class="w-14 h-10 rounded-xl object-cover bg-slate-200 dark:bg-slate-800 shrink-0" />
+              <div>
+                <p class="font-display font-bold text-slate-900 dark:text-white">${car.name}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${car.category} • ${car.year || 2024} • ${car.transmission || 'Auto'}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-4 px-4">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              ${typeLabel}
+            </span>
+          </td>
+          <td class="py-4 px-4 font-display font-bold text-slate-900 dark:text-white">
+            ${formatFCFA(car.price)}${car.type !== 'sale' ? '<span class="text-xs font-normal text-slate-400">/j</span>' : ''}
+          </td>
+          <td class="py-4 px-4">
+            ${statusBtnHTML}
+          </td>
+          <td class="py-4 px-5 text-right">
+            <div class="inline-flex items-center gap-2">
+              <button type="button" onclick="openEditVehicleModal('${car.id}')" aria-label="Modifier"
+                class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-blue-50 hover:text-[#0052FF] dark:hover:bg-blue-950/50 transition-colors">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="deleteVehicleFromSupabase('${car.id}', '${car.name.replace(/'/g, "\\'")}')" aria-label="Supprimer"
+                class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 transition-colors">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Seed initial demo catalogue into Supabase in 1 click
+    document.getElementById('seedDemoDataBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('seedDemoDataBtn');
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Importation en cours...</span>`;
+      lucide.createIcons();
+
+      try {
+        const { error } = await supabaseClient.from('vehicles').insert(INITIAL_DEMO_VEHICLES);
+        if (error) throw error;
+
+        showToast('Les 6 véhicules de démonstration ont été ajoutés à Supabase !');
+        await fetchVehiclesFromSupabase();
+      } catch (err) {
+        showToast(`Erreur lors de l'importation : ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>Initialiser le catalogue démo dans Supabase</span>`;
+        lucide.createIcons();
+      }
+    });
+
+    document.getElementById('refreshAdminListBtn').addEventListener('click', async () => {
+      await fetchVehiclesFromSupabase();
+      showToast('Catalogue synchronisé avec Supabase.', 'info');
+    });
+
+    // Quick Status Toggle (Disponible <-> Loué / Vendu)
+    window.quickToggleStatus = async function (id, currentStatus) {
+      const nextStatus = currentStatus === 'available' ? 'rented' : 'available';
+      try {
+        const { error } = await supabaseClient
+          .from('vehicles')
+          .update({ status: nextStatus })
+          .eq('id', id);
+
+        if (error) throw error;
+        showToast(`Statut mis à jour : ${nextStatus === 'available' ? 'Disponible' : 'Loué / Réservé'}`);
+        await fetchVehiclesFromSupabase();
+      } catch (err) {
+        showToast(`Erreur de mise à jour : ${err.message}`, 'error');
+      }
+    };
+
+    // Delete Vehicle (Custom inline confirmation via double-click or clean modal-free prompt)
+    let pendingDeleteId = null;
+    window.deleteVehicleFromSupabase = async function (id, name) {
+      if (pendingDeleteId !== id) {
+        pendingDeleteId = id;
+        showToast(`Cliquez à nouveau sur la corbeille pour confirmer la suppression de "${name}".`, 'info');
+        setTimeout(() => {
+          if (pendingDeleteId === id) pendingDeleteId = null;
+        }, 4000);
+        return;
+      }
+
+      pendingDeleteId = null;
+      try {
+        const { error } = await supabaseClient.from('vehicles').delete().eq('id', id);
+        if (error) throw error;
+
+        showToast(`Véhicule "${name}" supprimé de Supabase.`);
+        await fetchVehiclesFromSupabase();
+      } catch (err) {
+        showToast(`Erreur de suppression : ${err.message}`, 'error');
+      }
+    };
+
+    // ==================== 8. ADMIN ADD / EDIT FORM & PHOTO UPLOAD ====================
+    const adminFormModal = document.getElementById('adminFormModal');
+    const vehicleCrudForm = document.getElementById('vehicleCrudForm');
+    const carPhotoInput = document.getElementById('carPhotoInput');
+    const fieldImageUrl = document.getElementById('fieldImageUrl');
+    const formImagePreview = document.getElementById('formImagePreview');
+
+    function openAddVehicleModal() {
+      document.getElementById('adminFormModalTitle').textContent = 'Ajouter un nouveau véhicule';
+      document.getElementById('editVehicleId').value = '';
+      vehicleCrudForm.reset();
+      document.getElementById('fieldSeats').value = 5;
+      document.getElementById('fieldYear').value = 2024;
+      document.getElementById('fieldStatus').value = 'available';
+      document.getElementById('uploadStatusText').textContent = 'JPG, PNG ou WebP';
+      formImagePreview.src = 'https://placehold.co/400x260/0052FF/ffffff?text=Photo+Vehicule';
+
+      adminFormModal.classList.remove('hidden');
+      adminFormModal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    window.openEditVehicleModal = function (id) {
+      const car = vehiclesList.find((v) => String(v.id) === String(id));
+      if (!car) return;
+
+      document.getElementById('adminFormModalTitle').textContent = `Modifier : ${car.name}`;
+      document.getElementById('editVehicleId').value = car.id;
+      document.getElementById('fieldName').value = car.name || '';
+      document.getElementById('fieldCategory').value = car.category || 'SUV';
+      document.getElementById('fieldType').value = car.type || 'rent';
+      document.getElementById('fieldPrice').value = car.price || '';
+      document.getElementById('fieldTransmission').value = car.transmission || 'Automatique';
+      document.getElementById('fieldFuel').value = car.fuel || 'Essence';
+      document.getElementById('fieldSeats').value = car.seats || 5;
+      document.getElementById('fieldYear').value = car.year || 2024;
+      document.getElementById('fieldStatus').value = car.status || 'available';
+      document.getElementById('fieldBadge').value = car.badge || '';
+      fieldImageUrl.value = car.image_url || '';
+      formImagePreview.src = car.image_url || 'https://placehold.co/400x260/0052FF/ffffff?text=Photo+Vehicule';
+      document.getElementById('uploadStatusText').textContent = 'Photo actuelle chargée';
+
+      adminFormModal.classList.remove('hidden');
+      adminFormModal.classList.add('flex');
+      lucide.createIcons();
+    };
+
+    function closeAdminFormModal() {
+      adminFormModal.classList.add('hidden');
+      adminFormModal.classList.remove('flex');
+    }
+
+    document.getElementById('openAddVehicleBtn').addEventListener('click', openAddVehicleModal);
+    document.getElementById('closeAdminFormBtn').addEventListener('click', closeAdminFormModal);
+    document.getElementById('cancelCrudFormBtn').addEventListener('click', closeAdminFormModal);
+
+    fieldImageUrl.addEventListener('input', () => {
+      if (fieldImageUrl.value.trim()) {
+        formImagePreview.src = fieldImageUrl.value.trim();
+      }
+    });
+
+    // Direct Photo Upload to Supabase Storage Bucket 'cars-photos'
+    carPhotoInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const uploadBtnLabel = document.getElementById('uploadBtnLabel');
+      const uploadStatusText = document.getElementById('uploadStatusText');
+
+      uploadBtnLabel.textContent = 'Envoi en cours...';
+      uploadStatusText.textContent = 'Téléversement vers Supabase Storage...';
+
+      try {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
+        const filePath = `fleet/${fileName}`;
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from('cars-photos')
+          .upload(filePath, file, { cacheControl: '3600', upsert: false });
+
+        if (uploadError) throw uploadError;
+
+        const { data: publicData } = supabaseClient.storage
+          .from('cars-photos')
+          .getPublicUrl(filePath);
+
+        if (publicData?.publicUrl) {
+          fieldImageUrl.value = publicData.publicUrl;
+          formImagePreview.src = publicData.publicUrl;
+          uploadStatusText.textContent = '✓ Photo téléversée avec succès';
+          showToast('Photo enregistrée dans le bucket cars-photos !');
+        }
+      } catch (err) {
+        console.error('Upload error:', err);
+        uploadStatusText.textContent = `Erreur : ${err.message}`;
+        showToast(`Échec de l'envoi photo : ${err.message}`, 'error');
+      } finally {
+        uploadBtnLabel.textContent = 'Choisir une photo';
+      }
+    });
+
+    // Save Vehicle (Create or Update in Supabase)
+    vehicleCrudForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById('saveVehicleSubmitBtn');
+      const editId = document.getElementById('editVehicleId').value;
+
+      const payload = {
+        name: document.getElementById('fieldName').value.trim(),
+        category: document.getElementById('fieldCategory').value,
+        type: document.getElementById('fieldType').value,
+        price: Number(document.getElementById('fieldPrice').value),
+        transmission: document.getElementById('fieldTransmission').value,
+        fuel: document.getElementById('fieldFuel').value,
+        seats: Number(document.getElementById('fieldSeats').value) || 5,
+        year: Number(document.getElementById('fieldYear').value) || 2024,
+        status: document.getElementById('fieldStatus').value,
+        badge: document.getElementById('fieldBadge').value.trim() || null,
+        image_url: fieldImageUrl.value.trim() || null
+      };
+
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Enregistrement...</span>`;
+      lucide.createIcons();
+
+      try {
+        if (editId) {
+          const { error } = await supabaseClient.from('vehicles').update(payload).eq('id', editId);
+          if (error) throw error;
+          showToast(`Véhicule "${payload.name}" mis à jour !`);
+        } else {
+          const { error } = await supabaseClient.from('vehicles').insert([payload]);
+          if (error) throw error;
+          showToast(`Véhicule "${payload.name}" ajouté au catalogue !`);
+        }
+
+        closeAdminFormModal();
+        await fetchVehiclesFromSupabase();
+      } catch (err) {
+        showToast(`Erreur d'enregistrement : ${err.message}`, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i><span>Enregistrer dans Supabase</span>`;
+        lucide.createIcons();
+      }
+    });
+
+    // ==================== 9. THEME TOGGLE, MOBILE MENU & INIT ====================
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('sitou_theme', isDark ? 'dark' : 'light');
+    });
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!vehicleModal.classList.contains('hidden')) closeVehicleModal();
+        if (!adminFormModal.classList.contains('hidden')) closeAdminFormModal();
+      }
+    });
+
+    // App Bootstrapping
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    fetchVehiclesFromSupabase();
+
+    if (window.location.hash === '#admin') {
+      switchToAdminView();
+    }
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
